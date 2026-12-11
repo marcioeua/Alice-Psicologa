@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portrait from '../../components/Portrait.astro';
+import Cta from '../../components/Cta.astro';
+import { team, type Member } from '../../data/site';
+
+export function getStaticPaths() {
+  return team.map((m, i) => ({ params: { slug: m.slug }, props: { m, i } }));
+}
+const { m, i } = Astro.props as { m: Member; i: number };
+---
+<Base title={m.name} description={m.bio}>
+  <section class="page-hero">
+    <div class="wrap grid-2">
+      <Portrait name={m.name} i={i} />
+      <div>
+        <a href="/equipe" class="eyebrow" style="text-decoration:none">← Equipe</a>
+        <h1>{m.name}</h1>
+        <p class="eyebrow">{m.role}{m.crp && ` · ${m.crp}`}</p>
+        <div class="prose">
+          <p class="lead">{m.bio}</p>
+          {m.long.map((p) => <p class="muted">{p}</p>)}
+        </div>
+        <a href="/contato#agendar" class="btn">Agendar com {m.name.split(' ')[0]}</a>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,25 @@
+---
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details>
+      <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { border-top: 1px solid rgba(46,50,49,.15); }
+  details { border-bottom: 1px solid rgba(46,50,49,.15); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; font-family: var(--serif); font-size: clamp(21px, 2vw, 26px); line-height: 1.25; }
+  summary::-webkit-details-marker { display: none; }
+  i { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--sage); position: relative; transition: background .25s, transform .3s; }
+  i::before, i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--sage-dark); transform: translate(-50%, -50%); }
+  i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s; }
+  details[open] i { background: var(--sage); transform: rotate(180deg); }
+  details[open] i::before, details[open] i::after { background: #fff; }
+  details[open] i::after { transform: translate(-50%, -50%) rotate(0); }
+  p { margin: 0 0 28px; max-width: 70ch; color: var(--ink-soft); }
+</style>

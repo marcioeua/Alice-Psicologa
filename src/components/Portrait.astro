@@ -1,0 +1,15 @@
+---
+// Retrato provisório (iniciais sobre degradê). Troque por <img src="/equipe/nome.jpg"> quando tiver as fotos.
+interface Props { name: string; i?: number; class?: string }
+const { name, i = 0, class: cls } = Astro.props;
+const initials = name.split(' ').map((p) => p[0]).slice(0, 2).join('');
+const tones = [['#c9dbd5', '#7fa69b'], ['#e4ddd3', '#a8998a'], ['#d6dbe0', '#8394a3']];
+const [a, b] = tones[i % tones.length];
+---
+<div class:list={['portrait', cls]} style={`--a:${a};--b:${b}`} role="img" aria-label={`Foto de ${name}`}>
+  <span>{initials}</span>
+</div>
+<style>
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); background: radial-gradient(120% 90% at 30% 20%, var(--a), var(--b)); display: grid; place-items: center; overflow: hidden; }
+  span { font-family: var(--serif); font-size: clamp(56px, 7vw, 96px); color: rgba(255,255,255,.85); }
+</style>

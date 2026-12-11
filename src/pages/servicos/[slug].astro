@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { services, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+---
+<Base title={s.title} description={s.short}>
+  <section class="page-hero">
+    <div class="wrap">
+      <a href="/servicos" class="eyebrow back">← Serviços</a>
+      <h1>{s.title}</h1>
+      <p class="lead">{s.short}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="prose">{s.body.map((p) => <p>{p}</p>)}</div>
+      <aside class="card info">
+        <div><span class="eyebrow">Duração</span><p>{s.duration}</p></div>
+        <div><span class="eyebrow">Valor</span><p>{s.price}</p></div>
+        <div><span class="eyebrow">Modalidade</span><p>Presencial ou online</p></div>
+        <a href="/contato#agendar" class="btn">Agendar</a>
+      </aside>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .back { text-decoration: none; }
+  .info { background: var(--mist); }
+  .info .eyebrow { margin: 0; }
+  .info p { margin: 0; font-family: var(--serif); font-size: 28px; }
+  .info .btn { align-self: flex-start; margin-top: 12px; }
+</style>

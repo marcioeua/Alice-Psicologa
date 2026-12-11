@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services } from '../data/site';
+---
+<Base title="Contato e agendamento">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contato</span>
+      <h1>Vamos <em>conversar</em></h1>
+      <p class="lead">Conversar costuma ser o primeiro passo. Escreva para nós ou agende sua primeira consulta.</p>
+    </div>
+  </section>
+  <section class="section" id="agendar">
+    <div class="wrap grid-2">
+      <div class="info">
+        <div><span class="eyebrow">E-mail</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><span class="eyebrow">WhatsApp</span><a href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a></div>
+        <div><span class="eyebrow">Endereço</span><span>{site.address}</span></div>
+        <p class="muted small">Em situação de crise ou risco imediato, ligue para o CVV (188, 24h) ou SAMU (192).</p>
+      </div>
+      <form class="form" data-form>
+        <h2>Agendar consulta</h2>
+        <label>Nome<input name="nome" required autocomplete="name" /></label>
+        <label>Telefone ou e-mail<input name="contato" required /></label>
+        <label>Serviço
+          <select name="servico">
+            {services.map((s) => <option>{s.title}</option>)}
+            <option>Ainda não sei</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Modalidade</legend>
+          <label class="radio"><input type="radio" name="modalidade" value="Presencial" checked /> Presencial</label>
+          <label class="radio"><input type="radio" name="modalidade" value="Online" /> Online</label>
+        </fieldset>
+        <label>Mensagem (opcional)<textarea name="mensagem" rows="4"></textarea></label>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+        <a class="wa-link" data-wa hidden target="_blank" rel="noopener">Sua mensagem está pronta: abrir no WhatsApp →</a>
+        <p class="muted small">Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Nenhum dado fica salvo neste site.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ whatsapp: site.whatsapp }}>
+  document.querySelector('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    const text = `Olá! Meu nome é ${d.get('nome')}. Gostaria de agendar: ${d.get('servico')} (${d.get('modalidade')}).\nContato: ${d.get('contato')}` +
+      (d.get('mensagem') ? `\n\n${d.get('mensagem')}` : '');
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+    const link = document.querySelector('[data-wa]');
+    link.href = url;
+    link.hidden = false;
+    link.focus();
+  });
+</script>
+
+<style>
+  .info { display: flex; flex-direction: column; gap: 32px; }
+  .info > div { display: flex; flex-direction: column; font-family: var(--serif); font-size: 28px; }
+  .info .eyebrow { margin-bottom: 4px; font-family: var(--sans); }
+  .info a { text-decoration: none; }
+  .info a:hover { color: var(--sage-dark); }
+  .small { font-size: 14px; }
+  .form { background: var(--mist); border-radius: var(--radius); padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 18px; }
+  .form h2 { font-size: 40px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: .06em; color: var(--ink-soft); }
+  input, select, textarea { font: inherit; font-size: 16px; color: var(--ink); padding: 14px 16px; border: 1px solid rgba(46,50,49,.18); border-radius: 12px; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--sage); outline-offset: 1px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  legend { font-size: 13px; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: 6px; float: left; width: 100%; }
+  .radio { flex-direction: row; align-items: center; gap: 8px; font-size: 16px; color: var(--ink); letter-spacing: 0; }
+  .radio input { accent-color: var(--sage); }
+  .form .btn { align-self: flex-start; }
+  .wa-link { color: var(--sage-dark); font-weight: 600; }
+</style>

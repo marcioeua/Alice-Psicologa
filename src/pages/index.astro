@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Portrait from '../components/Portrait.astro';
+import FaqList from '../components/FaqList.astro';
+import Cta from '../components/Cta.astro';
+import { site, services, team, howWeWork, forWhom, faq } from '../data/site';
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<Base darkHero>
+  <Hero />
+
+  <!-- Citação -->
+  <section class="section quote">
+    <div class="wrap reveal">
+      <blockquote>
+        <p>“{site.quote.text}”</p>
+        <cite>— {site.quote.author}</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="section section--mist arc">
+    <div class="wrap grid-2">
+      <div class="reveal">
+        <span class="eyebrow">Sobre nós</span>
+        <h2>Um espaço onde a <em>conversa</em> vem primeiro</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">O {site.name} é um espaço de psicoterapia onde o mais importante é uma conversa baseada em atenção e respeito.</p>
+        <p class="muted">Criamos um lugar onde é possível ser ouvido — sem julgamentos, pressa ou pressão. Atendemos pessoas que vivem dificuldades emocionais, nos relacionamentos ou na vida, e também quem deseja se conhecer melhor.</p>
+        <a href="/equipe" class="btn btn--ghost" style="margin-top:16px">Conheça a equipe</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para quem -->
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="reveal">
+        <span class="eyebrow">Para quem</span>
+        <h2>Para quem é o <em>{site.name}</em>?</h2>
+        <p class="muted">Para pessoas que sentem que algo na vida pede atenção. Nem sempre é um problema com nome claro.</p>
+      </div>
+      <ul class="checklist reveal">
+        <li class="checklist__head">Atendemos pessoas que:</li>
+        {forWhom.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="services-head reveal">
+        <div>
+          <span class="eyebrow">Como podemos ajudar</span>
+          <h2>Diferentes formas de <em>apoio</em>, conforme sua necessidade</h2>
+        </div>
+        <a href="/servicos" class="btn btn--ghost">Ver todos</a>
+      </div>
+      <div class="services">
+        {services.map((s, i) => (
+          <a href={`/servicos/${s.slug}`} class="card reveal" style={`transition-delay:${i * 80}ms`}>
+            <span class="num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.short}</p>
+            <span class="more">Saiba mais →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipe -->
+  <section class="section">
+    <div class="wrap">
+      <div class="grid-2 reveal" style="margin-bottom:64px">
+        <div>
+          <span class="eyebrow">Conheça-nos</span>
+          <h2>Nossa <em>equipe</em></h2>
+        </div>
+        <p class="muted">Somos psicoterapeutas e psicólogos de diferentes abordagens, além de profissionais que trabalham a regulação emocional por meio do corpo e do som. Nos une o respeito, a responsabilidade e o cuidado com a qualidade do trabalho.</p>
+      </div>
+      <div class="team">
+        {team.map((m, i) => (
+          <a href={`/equipe/${m.slug}`} class="member reveal" style={`transition-delay:${i * 100}ms`}>
+            <Portrait name={m.name} i={i} />
+            <h3>{m.name}</h3>
+            <span class="eyebrow" style="margin:0">{m.role}</span>
+            <p class="muted">{m.bio}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Como trabalhamos -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <span class="eyebrow reveal">Abordagem</span>
+      <h2 class="reveal">Como <em>trabalhamos</em></h2>
+      <div class="how">
+        {howWeWork.map((t, i) => (
+          <div class="reveal" style={`transition-delay:${i * 120}ms`}>
+            <span class="how__n">0{i + 1}</span>
+            <p>{t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Espaço -->
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="space-art reveal" aria-hidden="true"></div>
+      <div class="reveal">
+        <span class="eyebrow">O espaço</span>
+        <h2>Um lugar que favorece a <em>conversa</em> e a privacidade</h2>
+        <p class="muted">Cuidamos das condições para que você possa desacelerar e se concentrar no que acontece durante o encontro. Demos atenção especial à acústica: na psicoterapia, silêncio e discrição fazem diferença real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="services-head reveal">
+        <div>
+          <span class="eyebrow">Blog</span>
+          <h2>Reflexões do <em>consultório</em></h2>
+        </div>
+        <a href="/blog" class="btn btn--ghost">Ver todos</a>
+      </div>
+      <div class="posts">
+        {posts.map((p, i) => (
+          <a href={`/blog/${p.id}`} class="card reveal" style={`transition-delay:${i * 80}ms`}>
+            <div class="post-thumb" data-i={i}></div>
+            <time class="eyebrow" style="margin:0" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+            <h3>{p.data.title}</h3>
+            <p class="muted clamp">{p.data.description}</p>
+            <span class="more">Ler mais →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Respostas para suas <em>dúvidas</em></h2>
+        <p class="muted">Se não encontrar o que procura, fale com a gente.</p>
+        <a href="/contato" class="btn" style="margin-top:12px">Fale conosco</a>
+      </div>
+      <div class="reveal"><FaqList items={faq.slice(0, 5)} /></div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .quote { text-align: center; }
+  blockquote { margin: 0; }
+  blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(40px, 6.5vw, 92px); line-height: 1.05; margin: 0 0 24px; }
+  cite { font-style: normal; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage-dark); }
+
+  .arc { position: relative; }
+  .arc::before { content: ''; position: absolute; left: 50%; top: -1px; width: 160%; aspect-ratio: 6 / 1; transform: translate(-50%, -50%); background: var(--paper); border-radius: 50%; pointer-events: none; }
+  .arc .wrap { position: relative; }
+
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li { padding: 20px 0 20px 44px; border-bottom: 1px solid rgba(46,50,49,.12); position: relative; font-size: 19px; }
+  .checklist li:not(.checklist__head)::before { content: ''; position: absolute; left: 6px; top: 29px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--sage); }
+  .checklist__head { padding-left: 0 !important; font-size: 13px !important; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .services-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 56px; flex-wrap: wrap; }
+  .services-head h2 { max-width: 14ch; margin: 0; }
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .services a, .posts a, .member { text-decoration: none; }
+  .num { font-size: 13px; color: var(--sage-dark); letter-spacing: .1em; }
+  .more { margin-top: auto; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-dark); font-weight: 600; }
+
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+  .member { display: flex; flex-direction: column; gap: 8px; }
+  .member h3 { margin: 18px 0 0; }
+  .member :global(.portrait) { transition: transform .5s; }
+  .member:hover :global(.portrait) { transform: scale(.98); }
+
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
+  .how > div { border-top: 1px solid rgba(255,255,255,.2); padding-top: 28px; }
+  .how__n { font-family: var(--serif); font-size: 48px; color: var(--sage); }
+  .how p { font-size: 18px; opacity: .85; }
+  @media (max-width: 860px) { .how { grid-template-columns: 1fr; } }
+
+  .space-art { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius) var(--radius); background:
+    radial-gradient(circle at 70% 30%, rgba(255,255,255,.6), transparent 40%),
+    linear-gradient(160deg, #dfe8e4, #9fbcb2 60%, #6f8f85); }
+
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .posts h3 { font-size: 26px; }
+  .post-thumb { aspect-ratio: 16 / 10; border-radius: 14px; margin-bottom: 8px; background: linear-gradient(135deg, #e7efec, #a9c3ba); }
+  .post-thumb[data-i='1'] { background: linear-gradient(135deg, #efe9e1, #c3b4a3); }
+  .post-thumb[data-i='2'] { background: linear-gradient(135deg, #e3e7ec, #a3b1be); }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

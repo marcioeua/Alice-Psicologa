@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portrait from '../../components/Portrait.astro';
+import Cta from '../../components/Cta.astro';
+import { team } from '../../data/site';
+---
+<Base title="Equipe">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Equipe</span>
+      <h1>Quem <em>cuida</em> de você</h1>
+      <p class="lead">Psicoterapeutas, psicólogos e terapeutas que trabalham com corpo e som. Todos atuam de acordo com a ética profissional e fazem supervisão regular.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap team">
+      {team.map((m, i) => (
+        <a href={`/equipe/${m.slug}`} class="member reveal">
+          <Portrait name={m.name} i={i} />
+          <h2>{m.name}</h2>
+          <span class="eyebrow">{m.role}{m.crp && ` · ${m.crp}`}</span>
+          <p class="muted">{m.bio}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+  .member { text-decoration: none; }
+  .member h2 { font-size: 34px; margin: 22px 0 6px; }
+  .member .eyebrow { margin-bottom: 10px; }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Política de privacidade">
+  <section class="page-hero"><div class="wrap"><h1>Política de privacidade</h1></div></section>
+  <section class="section">
+    <div class="wrap prose">
+      <p>Este é um texto provisório. Descreva aqui, de acordo com a LGPD, quais dados pessoais o {site.name} coleta (por exemplo, pelo formulário de contato), para quê, por quanto tempo são guardados e como o titular pode pedir acesso ou exclusão.</p>
+      <p>Contato do responsável: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </section>
+</Base>

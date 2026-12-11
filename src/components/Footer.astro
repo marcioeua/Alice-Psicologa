@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <Logo />
+        <p class="footer__tag">{site.tagline} · {site.city}</p>
+      </div>
+      <nav aria-label="Rodapé">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <div class="footer__contact">
+        <span class="eyebrow">Contato</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a>
+        <span>{site.address}</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {year} {site.name}. Todos os direitos reservados.</span>
+      <span><a href="/privacidade">Política de privacidade</a></span>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--night); color: rgba(255,255,255,.85); padding: 96px 0 40px; }
+  .footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 48px; }
+  .footer__tag { margin: 14px 0 0; font-size: 14px; opacity: .6; }
+  nav { display: flex; flex-direction: column; gap: 10px; }
+  a { text-decoration: none; }
+  a:hover { color: var(--sage); }
+  .footer__contact { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .footer__contact .eyebrow { margin-bottom: 6px; }
+  .footer__bottom { margin-top: 80px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; opacity: .55; }
+  @media (max-width: 800px) { .footer__top { grid-template-columns: 1fr; } }
+</style>

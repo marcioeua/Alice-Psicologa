@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import Cta from '../components/Cta.astro';
+import { faq } from '../data/site';
+---
+<Base title="Perguntas frequentes">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h1>Perguntas <em>frequentes</em></h1>
+      <p class="lead">As principais informações sobre como funcionam os atendimentos.</p>
+    </div>
+  </section>
+  <section class="section"><div class="wrap" style="max-width:900px"><FaqList items={faq} /></div></section>
+  <Cta />
+</Base>
